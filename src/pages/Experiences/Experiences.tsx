@@ -1,40 +1,6 @@
 import { SectionHeader } from "../../components/SectionHeader";
 import { ExperienceSection } from "./ExperienceSection";
 
-const Experience = ({ experience }: { experience: any }) => {
-    return (
-        <>
-            <div className="flex flex-col gap-4 w-full p-4 border rounded-lg">
-                {/* header */}
-                <div className="flex flex-col gap-2 w-full">
-                    {/* top */}
-                    <div className="flex flex-row items-center justify-between w-full gap-4">
-                        <div className="text-xl font-bold uppercase">
-                            {experience.title}
-                        </div>
-                        <div className="text-sm">{experience.period}</div>
-                    </div>
-
-                    {/* company */}
-                    <div className="text-sm text-gray-500">
-                        {experience.company}
-                    </div>
-                </div>
-
-                {/* responsibilities */}
-                <ul className="list-disc pl-4">
-                    {experience.responsibilities.map(
-                        (responsibility: string, index: number) => (
-                            <li key={index} className="text-sm">
-                                {responsibility}
-                            </li>
-                        ),
-                    )}
-                </ul>
-            </div>
-        </>
-    );
-};
 
 export const Experiences = () => {
     const experiences = [
