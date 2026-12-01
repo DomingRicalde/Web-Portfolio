@@ -11,6 +11,9 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0))
+      '@thesvg/react':
+        specifier: ^4.0.20
+        version: 4.0.20(react@19.3.1)
       lucide-react:
         specifier: ^1.81.0
         version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
@@ -428,6 +431,12 @@ packages:
     resolution: {integrity: sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==}
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
+
+  '@thesvg/react@4.0.20':
+    resolution: {integrity: sha512-L7kvNL6/P3fEfeAfRJdPjof/sybdfcIsAv5YjO3LPdUtm01SZdXeXHwJPGuF+0hfXjt0+eiXlH+X9oou1UjpAw==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      react: '>=18'
 
   '@types/esrecurse@4.3.1':
     resolution: {integrity: sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==}
@@ -1426,6 +1435,10 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
       vite: 8.4.0(@types/node@24.19.4)(jiti@2.7.0)
+
+  '@thesvg/react@4.0.20(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
 
   '@types/esrecurse@4.3.1': {}
 
