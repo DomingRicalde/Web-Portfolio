@@ -1,4 +1,3 @@
-import { useState } from "react";
 
 export const Navigation = () => {
     const navItems = [
@@ -10,8 +9,6 @@ export const Navigation = () => {
         "Certifications",
         "Contact",
     ];
-
-    const [buttonCollapsed, setButtonCollapsed] = useState(true);
 
     return (
         <>
