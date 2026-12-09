@@ -1,0 +1,113 @@
+.introduction {
+    isolation: isolate;
+}
+
+.circle-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100vw, 1000px);
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
+}
+
+/*
+  Centered with inset + auto margins instead of transform,
+  so `transform` / `scale` stay free for your zoom animation.
+*/
+.orbit {
+    --icon-size: 62px;
+
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--orbit-size);
+    height: var(--orbit-size);
+}
+
+.orbit-inner  { --orbit-size: min(34vw, 300px); }
+.orbit-middle { --orbit-size: min(66vw, 620px); }
+.orbit-outer  { --orbit-size: min(100vw, 960px); }
+
+/* Rotating layer. Icons are placed on its edge. */
+.orbit-track {
+    position: absolute;
+    inset: 0;
+    animation: spin var(--spin-duration) linear infinite;
+    animation-direction: var(--spin-direction);
+}
+
+/* The ring is drawn separately so icons center on its outer edge */
+.orbit-track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+/* left/top come from inline styles; translate centers the icon on that point */
+.icon-slot {
+    position: absolute;
+    width: calc(var(--icon-size) * var(--size-scale, 1));
+    aspect-ratio: 1 / 1;
+    translate: -50% -50%;
+}
+
+/* Same speed, opposite direction as the track, so icons stay upright */
+.icon-upright {
+    width: 100%;
+    height: 100%;
+    animation: spin var(--spin-duration) linear infinite;
+    animation-direction: var(--counter-direction);
+}
+
+/* Ferris-wheel cabin sway, pivoting from above the icon */
+.icon-item {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(100%);
+    transform-origin: 50% -30%;
+    animation-name: sway;
+    animation-duration: var(--sway-duration);
+    animation-delay: var(--sway-delay);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes sway {
+    from { transform: rotate(calc(var(--sway-angle) * -1)); }
+    to   { transform: rotate(var(--sway-angle)); }
+}
+
+@media screen and (max-width: 768px) {
+    .circle-container { width: 95vw; }
+    .orbit { --icon-size: 42px; }
+    .orbit-inner  { --orbit-size: 38vw; }
+    .orbit-middle { --orbit-size: 65vw; }
+    .orbit-outer  { --orbit-size: 92vw; }
+}
+
+@media screen and (max-width: 430px) {
+    .circle-container { width: 100vw; }
+    .orbit { --icon-size: 32px; }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+    .orbit-track,
+    .icon-upright,
+    .icon-item {
+        animation: none;
+    }
+}
