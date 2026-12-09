@@ -115,7 +115,7 @@ const BackgroundCircles = () => {
                             >
                                 <div className="icon-upright">
                                     <img
-                                        src={`/src/assets/icons/${item.icon}.png`}
+                                        src={`/icons/${item.icon}.png`}
                                         alt={item.icon}
                                         className="icon-item"
                                         draggable={false}
